@@ -47,3 +47,11 @@ exclude_lints = [
     "divide-before-multiply",
     "incorrect-shift"
 ]
+
+# Added for the bounty: fork tests only
+[profile.bounty]
+src = "tests/bounty"
+test = "tests/bounty"
+script = "tests/bounty"
+out = "out-bounty"
+cache_path = "cache-bounty"

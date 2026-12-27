@@ -55,7 +55,7 @@ contract ForkSmokeTest is Test {
     address user = makeAddr("bounty-user");
 
     function setUp() public {
-        vm.createSelectFork(vm.envString("MONAD_RPC_URL"));
+        vm.createSelectFork(vm.envOr("MONAD_RPC_URL", string("https://rpc.monad.xyz")));
         wsr = IERC20Like(C_WSRUSD.asset());
         ausd = IERC20Like(C_AUSD.asset());
     }

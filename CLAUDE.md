@@ -38,10 +38,9 @@ Start with `BorrowableCToken.sol`, which holds the funds, then `MarketManagerIso
 
 ## Build and proof of concept
 
-Always use the `bounty` profile. A plain `forge build` or `forge test` fails because the pinned Redstone commit is no longer available upstream.
+On this branch (`quantpulsar`), a plain `forge build` works when `FOUNDRY_TEST` points to `campaign/test` or `tests/bounty`: libraries are vendored in `lib/` and the files that need Redstone are skipped. Curvance's own suite in `tests/` still needs Redstone. Use the `bounty` profile for the fork tests.
 
 ```bash
-git submodule update --init   # after a fresh clone
 FOUNDRY_PROFILE=bounty forge test --match-path 'tests/bounty/*' -vvv
 ```
 
@@ -49,6 +48,13 @@ FOUNDRY_PROFILE=bounty forge test --match-path 'tests/bounty/*' -vvv
 - `MONAD_RPC_URL` overrides the default public RPC.
 - Repaying, redeeming and transferring are blocked for 20 minutes after a borrow or a collateral post. After `vm.warp`, forked prices become stale: see `_warpKeepingPrices` in `tests/bounty/ForkSmoke.t.sol`, and justify its use in a real PoC.
 - Test on forks only, never on mainnet.
+
+## Property campaigns (fuzzing)
+
+- Write the harness in `campaign/test/`. `tests/bounty/Invariant.t.sol` is a fork example: reuse its handlers and price handling as ideas, not as is.
+- When deploying locally, use the live mainnet parameters in `docs-protocol/06-accounting-and-invariants.md`. A violation that needs other parameters may not exist in production.
+- Mock only the price feeds. Never mock `BorrowableCToken`, `MarketManagerIsolated` or `DynamicIRM`.
+- Replay any violation on a Monad fork, starting from `tests/bounty/PoC.t.sol`.
 
 ## Rules and documentation
 

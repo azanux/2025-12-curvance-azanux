@@ -1,4 +1,3 @@
 @openzeppelin/=lib/openzeppelin-contracts/
 @pendle/=lib/pendle-core-v2-public/contracts/
 @pigeon/=lib/pigeon/
-@redstone/=lib/redstone/packages/
